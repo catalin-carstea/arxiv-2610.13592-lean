@@ -38,6 +38,25 @@ measurement equality. There is no additional analytical literature-result
 hypothesis in this theorem. The exact definitions and full statement are in the
 [frozen challenge](ComparatorChallenges/ConformalPoisson.lean).
 
+## Mathlib-only statement
+
+[`MathlibOnly/Statements.lean`](MathlibOnly/Statements.lean) gives the full
+statement using Mathlib and [the boundary-chart construction](MathlibOnly/Boundary.lean).
+It includes the Schrödinger operator, conormal data, observations, and the
+conformal gauge conclusion. The two files can be copied into a Lake project
+that uses only the pinned Mathlib dependency. Run the following from that
+project root:
+
+```sh
+lake env sh -c 'LEAN_PATH=".:$LEAN_PATH" lean -o MathlibOnly/Boundary.olean MathlibOnly/Boundary.lean'
+lake env sh -c 'LEAN_PATH=".:$LEAN_PATH" lean MathlibOnly/Statements.lean'
+```
+
+In this repository, `lake build +MathlibOnly.Results` checks the bridge to the
+released proof and exports `ConformalPoisson.MathlibOnly.theorem_1_1`.
+The bridge verifies the conclusion in both directions and transports the
+same data and witnesses. See the [independent statement review](docs/STATEMENT_REVIEW.md).
+
 ## Time and system requirements
 
 The project pins Lean **4.36.0-rc2** and Mathlib commit

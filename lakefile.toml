@@ -17,3 +17,7 @@ globs = ["Solution", "Consumer", "Proof.+", "TauCeti.+"]
 [[lean_lib]]
 name = "ComparatorChallenges"
 globs = ["ComparatorChallenges.+"]
+
+[[lean_lib]]
+name = "MathlibOnly"
+globs = ["MathlibOnly.+"]
