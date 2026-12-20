@@ -1,6 +1,6 @@
 name = "conformal_poisson"
 version = "0.1.0"
-defaultTargets = ["ConformalPoissonFormalization"]
+defaultTargets = ["ConformalPoissonFormalization", "MathlibOnly"]
 allowNonModules = true
 weakLeanArgs = ["-j1", "-M9728"]
 

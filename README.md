@@ -83,9 +83,10 @@ LEAN_NUM_THREADS=1 lake build
 lake env lean Check.lean
 ```
 
-[`Check.lean`](Check.lean) displays the main theorem and the downstream
-`ConformalPoisson.commonPointAndScale` theorem, together with their axioms.
-The allowed axioms are `propext`, `Quot.sound`, and `Classical.choice`.
+The default build includes the Mathlib-only theorem. [`Check.lean`](Check.lean)
+audits it alongside the released theorem and the downstream
+`ConformalPoisson.commonPointAndScale` result. Its guard requires the
+Mathlib-only proof to use only `propext`, `Quot.sound`, and `Classical.choice`.
 
 ## Checking against the challenge
 

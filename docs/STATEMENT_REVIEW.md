@@ -24,6 +24,8 @@ released boundary atlas and proves equivalence of the result after transport.
 | `Equivalence.lean` | `f2c3ad3994b999908ceb7d40394657f00dc8464856ea6d54d825bca4abcf085e` |
 
 The standalone statement compiled using the pinned Mathlib packages alone.
-The adapter was checked against the exact released definitions. Its conclusion
-equivalence and proof application take only `propext`, `Classical.choice`,
-and `Quot.sound` in addition to the previously checked main proof.
+Lean rebuilt the released `Solution.lean` and compiled the equivalence, proof
+adapter, and consumer against that build. `lake env lean Check.lean` passed
+with a guard requiring the axiom list of
+`ConformalPoisson.MathlibOnly.theorem_1_1` to be exactly `propext`,
+`Classical.choice`, and `Quot.sound`. The release source checks also passed.
