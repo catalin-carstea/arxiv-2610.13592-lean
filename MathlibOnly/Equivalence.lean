@@ -1,7 +1,7 @@
 module
 
 public import MathlibOnly.Statements
-public import Solution
+public import Proof.Assembly
 import all TauCeti.Geometry.Manifold.Boundary.Charts
 import all TauCeti.Geometry.Manifold.Boundary.Model
 import all TauCeti.Topology.OpenPartialHomeomorph.Constructions

@@ -1,10 +1,6 @@
-import Consumer
-import MathlibOnly.Results
+module
 
-#check ConformalPoisson.theorem_1_1
-#print axioms ConformalPoisson.theorem_1_1
-#check ConformalPoisson.commonPointAndScale
-#print axioms ConformalPoisson.commonPointAndScale
+import Solution
 
 /-- info: 'ConformalPoisson.MathlibOnly.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

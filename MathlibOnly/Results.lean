@@ -2,7 +2,7 @@ module
 
 public import MathlibOnly.Statements
 import MathlibOnly.Equivalence
-import Solution
+import Proof.Assembly
 
 public section
 open Set
@@ -19,7 +19,7 @@ variable {n : ℕ} {M₁ M₂ : Type*} [TopologicalSpace M₁] [TopologicalSpace
   [MeasurableSpace ((𝓡∂ (n + 1)).boundary M₁)] [BorelSpace ((𝓡∂ (n + 1)).boundary M₁)]
   [MeasurableSpace ((𝓡∂ (n + 1)).boundary M₂)] [BorelSpace ((𝓡∂ (n + 1)).boundary M₂)]
 
-/-- The released Conformal Poisson theorem stated in the Mathlib-only interface. -/
+/-- The conformal Poisson embedding theorem. -/
 theorem theorem_1_1 (hn : 2 ≤ n)
     (hconnected₁ : IsConnected (univ : Set M₁)) (hconnected₂ : IsConnected (univ : Set M₂))
     (A₁ : AnalyticProblem (n := n) (M := M₁)) (A₂ : AnalyticProblem (n := n) (M := M₂))
@@ -27,7 +27,7 @@ theorem theorem_1_1 (hn : 2 ≤ n)
     (D : MatchingMeasurements A₁ A₂ V₁ V₂) :
     Theorem11 hn hconnected₁ hconnected₂ A₁ A₂ V₁ V₂ D :=
   (theoremOneOneResult_iff D).mpr
-    (ConformalPoisson.theorem_1_1 hn hconnected₁ hconnected₂ A₁.toReleased A₂.toReleased V₁ V₂
+    (ConformalPoisson.recoverConformalGauge hn hconnected₁ hconnected₂ A₁.toReleased A₂.toReleased V₁ V₂
       D.toReleased)
 
 end ConformalPoisson.MathlibOnly

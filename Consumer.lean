@@ -1,10 +1,10 @@
 module
 public import Solution
 noncomputable section
-open Bundle Set TauCeti Filter Topology
+open Bundle Set
 open scoped Manifold ContDiff
 @[expose] public section
-namespace ConformalPoisson
+namespace ConformalPoisson.MathlibOnly
 variable {n : ℕ} {M₁ M₂ : Type*} [TopologicalSpace M₁] [TopologicalSpace M₂]
   [T2Space M₁] [T2Space M₂]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M₁] [ChartedSpace (EuclideanHalfSpace (n + 1)) M₂]
@@ -14,9 +14,6 @@ variable [CompactSpace M₁] [CompactSpace M₂]
   [MeasurableSpace M₁] [BorelSpace M₁] [MeasurableSpace M₂] [BorelSpace M₂]
   [MeasurableSpace ((𝓡∂ (n + 1)).boundary M₁)] [BorelSpace ((𝓡∂ (n + 1)).boundary M₁)]
   [MeasurableSpace ((𝓡∂ (n + 1)).boundary M₂)] [BorelSpace ((𝓡∂ (n + 1)).boundary M₂)]
-
-local instance consumerBoundaryCompact₁ : CompactSpace ((𝓡∂ (n + 1)).boundary M₁) := compactSpace_nativeBoundary
-local instance consumerBoundaryCompact₂ : CompactSpace ((𝓡∂ (n + 1)).boundary M₂) := compactSpace_nativeBoundary
 
 theorem commonPointAndScale
     (hn : 2 ≤ n)
@@ -36,4 +33,4 @@ theorem commonPointAndScale
   refine ⟨P, hP, fun x => ⟨P.map x, P.multiplier x, rfl, rfl, P.positive x, ?_⟩⟩
   intro f
   exact hP.2.2.2 f x
-end ConformalPoisson
+end ConformalPoisson.MathlibOnly

@@ -1,14 +1,11 @@
 # Guide to the proof sources
 
-The final declaration is `ConformalPoisson.theorem_1_1`, near the end of
-[`Solution.lean`](../Solution.lean). It calls
-`ConformalPoisson.theorem_1_1_dn_symbol_proved`, which supplies the last
-boundary-determination input to the earlier analytical and global assembly.
+[Theorem 1.1](../MathlibOnly/Results.lean) proves the proposition in
+[Statements.lean](../MathlibOnly/Statements.lean). The proof uses the
+[measurement and gauge equivalences](../MathlibOnly/Equivalence.lean) and the
+analytical assembly in [Proof/Assembly.lean](../Proof/Assembly.lean).
 
-The theorem's native objects and its conclusion occur near the beginning of
-the same file. Read these before the implementation of the analytical inputs.
-
-| Subject | Declaration or source marker in `Solution.lean` |
+| Subject | Declaration or source marker in `Proof/Assembly.lean` |
 |---|---|
 | Native metric, operator, supported boundary data | `Metric`, `schrodinger`, `BoundaryDatum` |
 | Actual full-boundary Dirichlet solver | `DirichletSolver` |
@@ -30,7 +27,7 @@ the same file. Read these before the implementation of the analytical inputs.
 | Highest-jet response of the trace | `LocalDN.native_trace_highest_jet_response` |
 | Metric jets from the original DN data | `LocalDN.nativeMetricJetInput_proved` |
 | Common raw symbol family from metric germ | `LocalDN.localizedDN_of_direct_metric_jets` |
-| Final theorem | `theorem_1_1_dn_symbol_proved`, `theorem_1_1` |
+| Final theorem | `recoverConformalGauge` |
 
 Search for declaration names in the editor. The assembled source retains
 section markers naming its original mathematical components and recording
@@ -87,18 +84,7 @@ Two proof-route departures were accepted in the ratified release:
 The [mathematical expansion](expansion/README.md) describes these routes and
 the native analytical consequences supplied to the proof.
 
-## Challenge and compilation
-
-[`ComparatorChallenges/ConformalPoisson.lean`](../ComparatorChallenges/ConformalPoisson.lean)
-is the unchanged frozen reference, with exactly one selected theorem hole.
-Nothing in the proof imports it. The ordinary Lake comparator checks the
-statement against the actual theorem in `Solution` and checks the permitted
-axioms and kernel acceptance. See [verification](VERIFICATION.md).
-
-The release preserves the assembled declaring module `Solution`. Rearranging
-these declarations can change generated auxiliary names in compiled terms.
-This package therefore supplies a source map and documentation without
-reorganizing the ratified mathematical files.
+## Proof elaboration
 
 [`Proof/ProofInfo.lean`](../Proof/ProofInfo.lean) defines the
 `without_proof_info in` command used by the large assembled source. It suppresses
@@ -106,7 +92,3 @@ editor information during the enclosed theorem elaboration, then restores
 the previous information state. It retains ordinary elaboration, diagnostics,
 proof terms, and kernel checks. Its purpose is to keep the elaborator's memory
 usage within the documented budget.
-
-Historical comments such as “open”, “intake”, or a conditional input count
-describe earlier stages retained in the assembled source. The final closed
-callers and the compiler's axiom report determine the delivered theorem.

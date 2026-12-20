@@ -1,11 +1,10 @@
 # Mathematical expansion of the selected theorem
 
-This is a public guide to the ratified main-theorem proof. The selected source
-is Theorem 1.1 of *The conformal Poisson embedding method for the anisotropic
-Calderón problem with a potential*, arXiv:2610.13592v1. The precise native
-definitions and theorem statement are frozen in
-[`ComparatorChallenges/ConformalPoisson.lean`](../../ComparatorChallenges/ConformalPoisson.lean).
-Declaration names below refer to [`Solution.lean`](../../Solution.lean).
+The following notes describe Theorem 1.1 of *The conformal Poisson embedding
+method for the anisotropic Calderón problem with a potential*,
+arXiv:2610.13592v1. See the
+[statement definitions](../../MathlibOnly/Statements.lean) and
+[proof assembly](../../Proof/Assembly.lean).
 
 ## Geometry and conventions
 
